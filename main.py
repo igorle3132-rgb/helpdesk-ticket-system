@@ -26,6 +26,29 @@ def main():
                     print(ticket)
 
         elif choice == "3":
+            ticket_id = int(input("Enter ticket ID: "))
+            ticket = manager.get_ticket_by_id(ticket_id)
+
+            if ticket:
+                print("=" * 40)
+                print(f"Ticket #{ticket.id}")
+                print()
+                print("Title:")
+                print(ticket.title)
+                print()
+                print("Description:")
+                print(ticket.description)
+                print()
+                print("Status:")
+                print(ticket.status)
+                print()
+                print("Created At:")
+                print(ticket.created_at)
+                print("=" * 40)
+            else:
+                print("Ticket not found.")
+
+        elif choice == "4":
             ticket_id = int(input("Enter ticket ID to close: "))
 
             if manager.close_ticket(ticket_id):
@@ -33,7 +56,7 @@ def main():
             else:
                 print("Ticket not found.")
 
-        elif choice == "4":
+        elif choice == "5":
             print("Goodbye.")
             break
 
