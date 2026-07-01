@@ -5,6 +5,15 @@ class TicketManager:
     def __init__(self):
         self.tickets = []
         self.next_id = 1
+        
+    def search_tickets(self, query):
+        results = []
+
+        for ticket in self.tickets:
+            if query.lower() in ticket.title.lower():
+                results.append(ticket)
+
+        return results
 
     def create_ticket(self, title, description):
         ticket = Ticket(

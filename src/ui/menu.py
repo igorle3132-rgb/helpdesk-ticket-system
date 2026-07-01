@@ -4,4 +4,5 @@ def show_menu():
     print("2. View All Tickets")
     print("3. View Ticket Details")
     print("4. Close Ticket")
-    print("5. Exit")
+    print("5. Search Tickets")
+    print("6. Exit")

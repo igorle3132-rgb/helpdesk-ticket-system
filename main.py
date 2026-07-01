@@ -57,6 +57,16 @@ def main():
                 print("Ticket not found.")
 
         elif choice == "5":
+            query = input("Enter search keyword: ")
+            results = manager.search_tickets(query)
+
+            if not results:
+                print("No matching tickets found.")
+            else:
+                for ticket in results:
+                    print(ticket)
+
+        elif choice == "6":
             print("Goodbye.")
             break
 
