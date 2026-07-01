@@ -1,30 +1,45 @@
 # HelpDesk Ticket System
 
-A lightweight corporate-style Help Desk Ticket System built as part of IT Sector #12.
+A lightweight Help Desk Ticket System built with Python as part of **IT Sector #12**.
 
-## Status
+## Overview
 
-🚧 Version 0.1 — CLI MVP in development
+This project is a small corporate-style ticket management system.
 
-## Goal
-
-Build a small but well-documented ticket management system that grows from a simple CLI application into a more complete support platform.
+The goal is to build a realistic Help Desk application step by step, starting from a simple CLI version and gradually improving it with storage, web interface, API, automation, and AI features.
 
 ## Current Version
 
-v0.1 focuses on:
+**v0.1 — CLI MVP**
 
-- Creating tickets
-- Viewing tickets
-- Viewing ticket details
-- Closing tickets
-- Storing tickets in memory
+## Current Features
 
-## Planned Roadmap
+- Create tickets
+- View all tickets
+- View ticket details
+- Close tickets
+- Search tickets by title
 
-- v0.1 — CLI MVP
-- v0.2 — SQLite storage
-- v0.3 — Users and priorities
-- v0.4 — Web interface
-- v0.5 — REST API
-- v1.0 — Dashboard and automation features
+## Tech Stack
+
+- Python
+- Git
+- GitHub
+- Markdown documentation
+
+## Project Structure
+
+```text
+helpdesk-ticket-system/
+├── src/
+│   ├── models/
+│   ├── services/
+│   ├── ui/
+│   └── storage/
+├── docs/
+├── tests/
+├── assets/
+├── main.py
+├── README.md
+├── requirements.txt
+└── .gitignore
