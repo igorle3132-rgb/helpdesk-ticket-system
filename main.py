@@ -1,4 +1,4 @@
-from src.ticket_manager import TicketManager
+from src.services.ticket_manager import TicketManager
 
 
 def show_menu():

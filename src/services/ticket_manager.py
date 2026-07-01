@@ -1,4 +1,4 @@
-from src.ticket import Ticket
+from src.models.ticket import Ticket
 
 
 class TicketManager:
