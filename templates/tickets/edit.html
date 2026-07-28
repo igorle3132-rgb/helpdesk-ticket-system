@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Edit ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+<div class="narrow-content">
+    <a class="back-link" href="{{ url_for('web.ticket_details', ticket_id=ticket.id) }}">← Back to ticket</a>
+    <div class="page-header">
+        <div>
+            <p class="eyebrow">Ticket #{{ ticket.id }}</p>
+            <h1>Edit ticket</h1>
+            <p class="page-subtitle">Update the request title or supporting details.</p>
+        </div>
+    </div>
+    <form class="panel form-panel" method="post" data-submit-form>
+        {% include "tickets/_form.html" %}
+        <div class="form-actions">
+            <a class="button button-ghost" href="{{ url_for('web.ticket_details', ticket_id=ticket.id) }}">Cancel</a>
+            <button class="button button-primary" type="submit" data-submit-button data-loading-text="Saving…">Save changes</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

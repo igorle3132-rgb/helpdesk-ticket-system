@@ -1,5 +1,5 @@
 def show_menu() -> None:
-    print("\n=== HelpDesk Ticket System v0.2 ===")
+    print("\n=== HelpDesk Ticket System v1.0 ===")
     print("1. Create Ticket")
     print("2. View All Tickets")
     print("3. View Ticket Details")

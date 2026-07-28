@@ -39,4 +39,5 @@ class MemoryStorage(TicketStorage):
             deepcopy(ticket)
             for ticket in self._tickets.values()
             if lowered_query in ticket.title.lower()
+            or lowered_query in ticket.description.lower()
         ]

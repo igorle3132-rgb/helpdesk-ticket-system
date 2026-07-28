@@ -2,19 +2,26 @@
 
 ## Sprint 1 - CLI MVP (Complete)
 
-- Create, list, view, close, and search tickets
+- Core ticket lifecycle and search
 
 ## Sprint 2 - Storage and Persistence (Complete)
 
-- Introduce a storage abstraction
-- Add isolated in-memory storage
-- Add persistent SQLite storage
-- Refactor business logic to use dependency injection
-- Add update and confirmed-delete CLI operations
-- Add automated manager and persistence tests
+- Storage abstraction, memory storage, SQLite, and automated tests
+
+## Sprint 3 - Flask Web Interface (Complete)
+
+- Application factory, web workflows, responsive templates, and web tests
+
+## Sprint 4 - Portfolio-Ready Release (Complete)
+
+- Priority, category, timestamps, and safe database migration
+- Advanced queue filtering, sorting, pagination, and dashboard reporting
+- Demo data, environment configuration, accessibility, and error handling
+- Docker, Gunicorn, health checks, and GitHub Actions
+- Expanded automated release verification and documentation
 
 ## Future
 
-- Expand reporting and filtering
-- Consider a web or API interface
-- Add authentication only when a multi-user interface is introduced
+- Authentication and role-based access
+- Ticket assignment, comments, and audit history
+- Documented REST API and reporting exports

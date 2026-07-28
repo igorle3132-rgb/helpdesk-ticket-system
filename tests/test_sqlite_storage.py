@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+import sqlite3
 from pathlib import Path
 
 from src.services.ticket_manager import TicketManager
@@ -7,6 +8,44 @@ from src.storage.sqlite import SQLiteStorage
 
 
 class SQLiteStorageTests(unittest.TestCase):
+    def test_migrates_legacy_database_without_losing_tickets(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            database_path = Path(directory) / "legacy.db"
+            connection = sqlite3.connect(database_path)
+            try:
+                connection.execute(
+                    """
+                    CREATE TABLE tickets (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        title TEXT NOT NULL,
+                        description TEXT NOT NULL,
+                        status TEXT NOT NULL,
+                        created_at TEXT NOT NULL
+                    )
+                    """
+                )
+                connection.execute(
+                    """
+                    INSERT INTO tickets
+                    (title, description, status, created_at)
+                    VALUES ('Legacy ticket', 'Preserve me', 'Open',
+                            '2026-01-02T03:04:05')
+                    """
+                )
+                connection.commit()
+            finally:
+                connection.close()
+
+            storage = SQLiteStorage(database_path)
+            ticket = storage.get_ticket_by_id(1)
+
+            self.assertEqual("Legacy ticket", ticket.title)
+            self.assertEqual("Medium", ticket.priority)
+            self.assertEqual("Other", ticket.category)
+            self.assertEqual(ticket.created_at, ticket.updated_at)
+            SQLiteStorage(database_path)
+            self.assertEqual(1, len(storage.get_all_tickets()))
+
     def test_tickets_persist_across_storage_instances(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             database_path = Path(directory) / "tickets.db"
@@ -20,6 +59,8 @@ class SQLiteStorageTests(unittest.TestCase):
             self.assertEqual("Persistent", loaded.title)
             self.assertEqual("Saved to SQLite", loaded.description)
             self.assertEqual("Closed", loaded.status)
+            self.assertEqual("Medium", loaded.priority)
+            self.assertEqual("Other", loaded.category)
             self.assertEqual(ticket.created_at, loaded.created_at)
 
     def test_all_crud_and_search_operations(self) -> None:

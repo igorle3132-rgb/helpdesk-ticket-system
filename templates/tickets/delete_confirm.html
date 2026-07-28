@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Delete ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+<div class="confirm-card panel">
+    <div class="danger-icon">!</div>
+    <p class="eyebrow">Permanent action</p>
+    <h1>Delete ticket #{{ ticket.id }}?</h1>
+    <p>This will permanently remove <strong>{{ ticket.title }}</strong>. This action cannot be undone.</p>
+    <div class="form-actions confirm-actions">
+        <a class="button button-ghost" href="{{ url_for('web.ticket_details', ticket_id=ticket.id) }}">Cancel</a>
+        <form method="post" action="{{ url_for('web.delete_ticket', ticket_id=ticket.id) }}" data-submit-form data-confirm="Permanently delete this ticket?">
+            <button class="button button-danger" type="submit" data-submit-button data-loading-text="Deleting…">Delete permanently</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

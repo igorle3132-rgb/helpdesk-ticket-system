@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('web.ticket_list') }}">← Back to tickets</a>
+<div class="page-header detail-heading">
+    <div>
+        <div class="detail-meta">
+            <span class="eyebrow">Ticket #{{ ticket.id }}</span>
+            <span class="badge badge-{{ ticket.status|lower }}">{{ ticket.status }}</span>
+            <span class="priority priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span>
+        </div>
+        <h1>{{ ticket.title }}</h1>
+        <p class="page-subtitle">Created {{ ticket.created_at.strftime("%B %d, %Y at %I:%M %p") }}</p>
+    </div>
+    <div class="header-actions">
+        <a class="button button-secondary" href="{{ url_for('web.edit_ticket', ticket_id=ticket.id) }}">Edit</a>
+        {% if ticket.status == "Open" %}
+            <form method="post" action="{{ url_for('web.close_ticket', ticket_id=ticket.id) }}" data-submit-form>
+                <button class="button button-primary" type="submit" data-submit-button data-loading-text="Closing…">Close ticket</button>
+            </form>
+        {% else %}
+            <form method="post" action="{{ url_for('web.reopen_ticket', ticket_id=ticket.id) }}" data-submit-form>
+                <button class="button button-primary" type="submit" data-submit-button data-loading-text="Reopening…">Reopen ticket</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+<div class="detail-grid">
+    <section class="panel ticket-description">
+        <div class="panel-header"><div><h2>Description</h2></div></div>
+        <p>{{ ticket.description }}</p>
+    </section>
+    <aside class="panel detail-sidebar">
+        <h2>Ticket information</h2>
+        <dl>
+            <div><dt>ID</dt><dd>#{{ ticket.id }}</dd></div>
+            <div><dt>Status</dt><dd><span class="badge badge-{{ ticket.status|lower }}">{{ ticket.status }}</span></dd></div>
+            <div><dt>Priority</dt><dd><span class="priority priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span></dd></div>
+            <div><dt>Category</dt><dd><span class="category-label">{{ ticket.category }}</span></dd></div>
+            <div><dt>Created</dt><dd>{{ ticket.created_at.strftime("%b %d, %Y") }}</dd></div>
+            <div><dt>Updated</dt><dd>{{ ticket.updated_at.strftime("%b %d, %Y") }}</dd></div>
+        </dl>
+        <hr>
+        <a class="danger-link" href="{{ url_for('web.delete_confirmation', ticket_id=ticket.id) }}">Delete ticket</a>
+    </aside>
+</div>
+{% endblock %}

@@ -1,47 +1,74 @@
 # Architecture
 
-## Overview
+## System Diagram
 
-The application uses a small layered architecture with dependency injection:
-
-```text
-CLI -> TicketManager -> TicketStorage -> MemoryStorage
-                                     -> SQLiteStorage
+```mermaid
+flowchart LR
+    CLI[CLI] --> TM[TicketManager]
+    WEB[Flask Blueprint] --> TM
+    SEED[Demo Seeder] --> TM
+    TM --> TS[TicketStorage contract]
+    TS --> MS[MemoryStorage]
+    TS --> SS[SQLiteStorage]
+    SS --> DB[(tickets.db)]
 ```
 
-## Layers
+## Responsibilities
 
-### CLI
+### Presentation
 
-`main.py` and `src/ui/menu.py` collect and validate interactive input, display
-results, and select SQLite as the production storage implementation.
+- `main.py` provides the preserved CLI.
+- `src/web/routes.py` handles HTTP input, responses, redirects, and templates.
+- Jinja templates and framework-free static assets provide the responsive UI.
+- Routes never query or mutate SQLite directly.
 
-### TicketManager
+### Business Logic
 
-`src/services/ticket_manager.py` contains business operations such as creating,
-updating, and closing tickets. It receives a `TicketStorage` instance through
-its constructor and has no collection or database logic.
+`TicketManager` centralizes:
 
-### Storage
+- ticket-field validation
+- lifecycle operations and timestamp updates
+- searching and multi-field filtering
+- sorting and pagination
+- dashboard statistics and grouping
 
-`src/storage/base.py` defines the storage contract: add, list, retrieve, update,
-delete, and search tickets.
+`TicketPage` is an immutable pagination result used by the web layer.
 
-- `MemoryStorage` stores private copies in memory and is used by unit tests.
-- `SQLiteStorage` uses Python's built-in `sqlite3` module and maps database
-  rows back to `Ticket` objects.
+### Persistence
 
-Storage implementations allocate ticket IDs, ensuring that ID behavior does
-not depend on `TicketManager`.
+`TicketStorage` defines CRUD and search operations. `MemoryStorage` provides
+isolated test storage. `SQLiteStorage` handles connections, row mapping, schema
+creation, and migrations.
 
-### Model
+On initialization, SQLite storage examines `PRAGMA table_info(tickets)`.
+Missing Sprint 4 columns are added individually:
 
-`src/models/ticket.py` represents a ticket. Its constructor supports both new
-tickets and reconstruction with an existing status and creation timestamp.
+- `priority`, defaulting legacy tickets to `Medium`
+- `category`, defaulting legacy tickets to `Other`
+- `updated_at`, populated from each ticket's `created_at`
+
+The migration is transactional, additive, repeatable, and does not rebuild or
+delete the table.
+
+### Configuration
+
+`src/config.py` supplies development, testing, and production configuration.
+The factory accepts an injected manager for tests or constructs SQLite storage
+from `DATABASE_PATH`. Production forces debug off and requires `SECRET_KEY`.
+
+### Deployment
+
+`wsgi.py` exposes the production application to Gunicorn. The Docker image
+runs Gunicorn and includes an HTTP health check. GitHub Actions installs
+dependencies and runs the full unittest suite on pushes and pull requests.
 
 ## Data Flow
 
-For a create request, the CLI passes input to `TicketManager`. The manager
-validates it and creates a new model. The selected storage implementation
-assigns an ID and persists the ticket, then returns the completed model through
-the manager to the CLI.
+```text
+HTTP/CLI input
+  -> presentation validation display
+  -> TicketManager validation and business operation
+  -> TicketStorage persistence
+  -> Ticket model/result
+  -> template or CLI output
+```

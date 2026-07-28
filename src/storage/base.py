@@ -27,4 +27,4 @@ class TicketStorage(ABC):
 
     @abstractmethod
     def search_tickets(self, query: str) -> list[Ticket]:
-        """Find tickets whose titles contain the query."""
+        """Find tickets whose titles or descriptions contain the query."""
