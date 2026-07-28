@@ -166,15 +166,19 @@ Production refuses to start without `SECRET_KEY`.
 
 ### Dashboard
 
-_Screenshot placeholder: portfolio dashboard overview._
+![HelpDesk dashboard](assets/screenshots/dashboard.jpg)
 
-### Ticket Queue
+### Ticket Management
 
-_Screenshot placeholder: filters, priority badges, and pagination._
+![Ticket list with search and filters](assets/screenshots/tickets.jpg)
 
 ### Ticket Details
 
-_Screenshot placeholder: complete ticket lifecycle actions._
+![HelpDesk ticket details](assets/screenshots/ticket-details.jpg)
+
+### Create Ticket
+
+![Create a new support ticket](assets/screenshots/create-ticket.jpg)
 
 ## Roadmap
 
